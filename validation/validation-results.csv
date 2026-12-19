@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,"Normal input (practice-data.csv, 24 records)","All 24 rows accepted, 0 errors","24 rows, 0 errors",PASS,data/working/practice-data_validated.csv
+T02,"Missing or empty input (header only, synthetic)",Rejected with 'no data rows',rejected: no data rows,PASS,data/synthetic/empty_input.csv
+T03,"Constraint violation (synthetic: bad status, bad sensor, negative value)",Rejected; lines 2 and 3 flagged,2 row(s) failed: line 2: status 'archived' not in allowed set | line 3: sensor 'pressure' not in allowed set; value -5 is negative (allowed: >= 0),PASS,data/synthetic/constraint_violation.csv
